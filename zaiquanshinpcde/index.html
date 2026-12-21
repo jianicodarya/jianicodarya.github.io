@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在全是npc的世界中为所欲为_沙盒互动与剧情体验_自由探索的沉浸世界</title>
+<meta name="description" content="在全是npc的世界中为所欲为主题品牌站：介绍沙盒互动、NPC对话、剧情分支、自由探索与沉浸体验，呈现可互动的开放世界玩法与社区。">
+<meta name="keywords" content="在全是npc的世界中为所欲为,沙盒互动,自由探索,NPC对话,剧情分支,沉浸世界">
+<meta name="author" content="在全是npc的世界中为所欲为">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="在全是npc的世界中为所欲为_沙盒互动与剧情体验_自由探索的沉浸世界">
+<meta property="og:description" content="在全是npc的世界中为所欲为主题品牌站：沙盒互动、NPC对话、剧情分支、自由探索与沉浸体验。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#18222e;
+  --ink-soft:#3b4a5c;
+  --muted:#64748b;
+  --line:#dfe6ee;
+  --bg:#f4f7fb;
+  --bg-2:#eaf0f7;
+  --card:#ffffff;
+  --brand:#1f6f8b;
+  --brand-2:#2f9e8f;
+  --brand-ink:#0e4356;
+  --accent:#e27b3a;
+  --accent-soft:#fdf1e7;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(24,34,46,.08);
+  --shadow-hover:0 18px 42px rgba(24,34,46,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit;font-size:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7rem 1.1rem;z-index:999}
+.skip:focus{left:12px;top:12px;border-radius:10px}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,247,251,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.02rem;letter-spacing:.2px;color:var(--brand-ink);
+  flex:0 0 auto;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(31,111,139,.32);
+}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:.15rem;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.5rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:#e2ecf4;color:var(--brand-ink)}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:.45rem .7rem;cursor:pointer;color:var(--ink);
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px;transition:transform .2s}
+.nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 480px at 82% -10%,rgba(47,158,143,.28),transparent 62%),
+    radial-gradient(760px 420px at 6% 108%,rgba(226,123,58,.2),transparent 60%),
+    linear-gradient(150deg,#eef4fa 0%,#e7f1f4 52%,#f5f8fb 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(31,111,139,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(31,111,139,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 78%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.6rem,4vw,3.4rem);
+  align-items:center;padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.8rem,6vw,4.8rem);
+}
+.tag{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--card);border:1px solid var(--line);
+  color:var(--brand-ink);font-size:.82rem;font-weight:600;
+  padding:.32rem .8rem;border-radius:999px;box-shadow:0 4px 14px rgba(24,34,46,.06);
+}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--brand-2);display:block}
+h1{
+  font-size:clamp(1.85rem,4.4vw,3.05rem);line-height:1.28;margin:.85rem 0 .75rem;
+  letter-spacing:-.5px;
+}
+h1 em{font-style:normal;color:var(--brand);position:relative;white-space:nowrap}
+.lead{font-size:clamp(1rem,1.5vw,1.1rem);color:var(--ink-soft);max-width:36em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:12px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(31,111,139,.3)}
+.btn-primary:hover{background:var(--brand-ink);transform:translateY(-2px)}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--brand-ink)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem}
+.hero-stats b{display:block;font-size:1.35rem;color:var(--brand-ink)}
+.hero-stats span{font-size:.82rem;color:var(--muted)}
+.hero-art{position:relative}
+.hero-art img{border-radius:22px;box-shadow:var(--shadow-hover);border:1px solid rgba(255,255,255,.7)}
+.float-card{
+  position:absolute;left:-14px;bottom:18px;background:var(--card);
+  border-radius:14px;padding:.7rem .95rem;box-shadow:var(--shadow-hover);
+  font-size:.82rem;border:1px solid var(--line);max-width:62%;
+}
+.float-card b{display:block;color:var(--brand-ink)}
+.float-card span{color:var(--muted);font-size:.78rem}
+
+/* Sections */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.sec-head{max-width:44em;margin-bottom:2rem}
+.sec-kicker{font-size:.82rem;font-weight:700;color:var(--brand-2);letter-spacing:1.5px;text-transform:uppercase}
+h2{font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.35;margin:.4rem 0 .6rem}
+h3{font-size:1.08rem;margin:.2rem 0 .5rem}
+.sec-head p{color:var(--muted);margin:0}
+.alt{background:var(--bg-2)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c9dbe7}
+.card p{margin:.4rem 0 0;color:var(--ink-soft);font-size:.94rem}
+.icon{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;
+  background:linear-gradient(135deg,#e3eff5,#dff2ee);color:var(--brand-ink);margin-bottom:.85rem;
+}
+
+/* Media cards */
+.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.world-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+.world-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.world-card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dce7ee}
+.world-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.world-card:hover .thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.75rem;left:.75rem;background:rgba(255,255,255,.94);
+  color:var(--brand-ink);font-size:.74rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;
+}
+.world-card .body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.world-card .body p{color:var(--ink-soft);font-size:.92rem;margin:0}
+.meta-row{display:flex;align-items:center;gap:.7rem;margin-top:auto;padding-top:.85rem;font-size:.82rem;color:var(--muted)}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.32rem;background:transparent;border:1px solid var(--line);
+  border-radius:999px;padding:.28rem .7rem;color:var(--muted);cursor:pointer;font-size:.8rem;
+  transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-ink)}
+.icon-btn.liked{background:#fdeee2;border-color:var(--accent);color:#b4561c}
+.icon-btn.saved{background:#e3f2ee;border-color:var(--brand-2);color:#1d6e62}
+.meta-row .spacer{margin-left:auto}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+  padding:.42rem 1rem;border-radius:999px;cursor:pointer;font-size:.88rem;font-weight:600;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-ink)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.35rem .5rem .35rem .8rem;
+}
+.search-box input{border:none;background:transparent;outline:none;min-width:10rem;padding:.28rem 0;color:var(--ink)}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:9px;padding:.35rem .8rem;cursor:pointer;font-weight:600;
+}
+.search-box button:hover{background:var(--brand-ink)}
+.no-result{
+  display:none;padding:1.4rem;text-align:center;color:var(--muted);
+  background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);grid-column:1/-1;
+}
+
+/* Timeline / process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.steps li{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);position:relative;
+}
+.steps li::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:var(--brand-ink);color:#fff;font-weight:800;font-size:.85rem;margin-bottom:.7rem;
+}
+.steps li p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* Split visual */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow-hover)}
+.split ul{margin:.9rem 0 0;padding-left:1.1rem;color:var(--ink-soft)}
+.split li{margin-bottom:.4rem}
+.quote{
+  border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:1rem 1.2rem;border-radius:0 14px 14px 0;margin-top:1.2rem;color:#8a4a1c;font-size:.94rem;
+}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:860px}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:1rem 1.2rem;box-shadow:var(--shadow);transition:border-color .2s;
+}
+details[open]{border-color:var(--brand)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:.6rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--brand);font-weight:800;font-size:1.1rem}
+details[open] summary::after{content:"–"}
+details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.94rem}
+
+/* CTA band */
+.band{
+  background:linear-gradient(135deg,var(--brand-ink),var(--brand) 60%,var(--brand-2));
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,5vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-hover);
+}
+.band h2{color:#fff;margin-top:0}
+.band p{color:rgba(255,255,255,.88);margin:0}
+.band .btn{justify-self:end;background:#fff;color:var(--brand-ink)}
+.band .btn:hover{background:#eef6fa}
+
+/* Footer */
+footer.site{background:#132330;color:#c3d3e0;margin-top:2rem;padding:2.8rem 0 1.4rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1.8rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+footer.site p{color:#9fb3c4;font-size:.9rem;margin:0 0 .6rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.45rem}
+footer.site a{color:#c3d3e0;font-size:.9rem;transition:color .18s}
+footer.site a:hover{color:#fff}
+.copy{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.84rem;color:#8fa3b5;
+}
+.copy .spacer{margin-left:auto}
+
+/* Toast & Modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#18222e;color:#fff;padding:.7rem 1.2rem;border-radius:12px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(19,35,48,.55);backdrop-filter:blur(3px);
+  display:grid;place-items:center;padding:1rem;z-index:110;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--card);border-radius:20px;padding:1.6rem;max-width:520px;width:100%;
+  box-shadow:0 26px 60px rgba(0,0,0,.3);transform:translateY(14px);transition:transform .22s;
+}
+.modal-backdrop.show .modal{transform:translateY(0)}
+.modal h3{font-size:1.15rem;margin-top:0}
+.modal p{color:var(--ink-soft);font-size:.94rem}
+.modal .actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem}
+.modal .btn{padding:.55rem 1.1rem;font-size:.9rem}
+.btn-plain{background:#eef3f8;color:var(--ink-soft);border-color:transparent}
+
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:14px;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 10px 26px rgba(31,111,139,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-ink)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .hero-art{order:-1}
+  .grid-3,.world-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+  .band .btn{justify-self:start}
+}
+@media (max-width:768px){
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 4vw 1rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{padding:.7rem .8rem}
+  .nav-toggle{display:block}
+  .grid-3,.grid-2,.world-grid,.steps{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{min-width:0;flex:1}
+  .hero-stats{gap:1.1rem}
+  .float-card{position:static;max-width:100%;margin-top:-1.4rem;margin-left:12px;width:auto}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="在全是npc的世界中为所欲为 首页">
+      <span class="logo-mark">NPC</span>
+      在全是npc的世界中为所欲为
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#world">世界概览</a></li>
+        <li><a href="#regions">场景图鉴</a></li>
+        <li><a href="#mechanism">互动机制</a></li>
+        <li><a href="#worldview">世界观解析</a></li>
+        <li><a href="#community">社区动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="tag"><i></i>沙盒互动 · 剧情分支 · 沉浸体验</span>
+        <h1>在全是npc的世界中为所欲为，把每一次对话都变成<em>剧情分支</em></h1>
+        <p class="lead">当整座世界里只有你在自由行动，街角摊主、酒馆乐队、巡查骑士都在等待你按下第一句话的瞬间。在全是npc的世界中为所欲为，本质上是一场关于选择权的实验：你可以配合他们的程序，也可以拆掉他们的程序。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#regions">浏览场景图鉴</a>
+          <a class="btn btn-ghost" href="#mechanism">了解互动机制</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>38+</b><span>可自由互动场景</span></div>
+          <div><b>600+</b><span>可改写NPC对白</span></div>
+          <div><b>12条</b><span>主线剧情分支</span></div>
+          <div><b>4.8/5</b><span>社区体验评分</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=70" width="900" height="640" alt="在全是npc的世界中为所欲为的开放世界场景，玩家站在灯火通明的街口与NPC交谈" loading="eager">
+        <div class="float-card">
+          <b>街口摊主 · 状态：可对话</b>
+          <span>“今天的茶，您想尝尝哪一种？”</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">World Overview</div>
+        <h2>在全是npc的世界中为所欲为，不是破坏，而是重排叙事</h2>
+        <p>这个世界保留了完整的日常秩序：集市照常开张，钟楼准点报时，巡夜人按路线走动。变化只发生在一处——你既是唯一的自由变量，也是所有变量的触发者。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧭</div>
+          <h3>自由探索优先</h3>
+          <p>地图不设强制路径。你可以顺着主线走完一场小型政治风波，也可以连续三小时蹲在码头看NPC之间互相寒暄，直到某句台词被你戳破。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">💬</div>
+          <h3>对话即接口</h3>
+          <p>在全是npc的世界中为所欲为，最常用的工具是嘴。提问、反问、撒谎、替人传话，每一种选择都会写入NPC的记忆表，并在第二天的街上被他们提起。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧩</div>
+          <h3>记忆可追溯</h3>
+          <p>NPC会记住你上一次的答案。昨天你说“信里只有三个字”，今天邮差就会在门口等你核对，剧情因此出现了难以预料的岔路。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎭</div>
+          <h3>身份可切换</h3>
+          <p>无名旅人、临时学徒、被通缉的替身、查账的外乡人，身份不同，同一句台词会得到完全不同的反应。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🌦</div>
+          <h3>世界会回应</h3>
+          <p>天色、噪音、人流都会影响NPC的响应阈值。暴雨夜的说服成功率明显更高，而正午集市的摊主只会重复叫卖。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📖</div>
+          <h3>结局不回收</h3>
+          <p>你做的决定不会被系统悄悄撤回。哪怕只是多问了一句，镇口的告示牌上也会重新贴一张新的名单。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="regions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Scene Atlas</div>
+        <h2>场景图鉴：38 个可自由互动的NPC密集区</h2>
+        <p>从晨雾码头到午夜钟楼，每一处场景都埋伏着等待被改写的生活片段。按标签筛选，或直接搜索你感兴趣的街区。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="场景标签筛选">
+        <button class="chip active" data-filter="all">全部场景</button>
+        <button class="chip" data-filter="city">城镇街区</button>
+        <button class="chip" data-filter="night">夜间场景</button>
+        <button class="chip" data-filter="wild">荒野边缘</button>
+        <button class="chip" data-filter="indoor">室内空间</button>
+        <div class="search-box">
+          <label for="sceneSearch" class="skip">搜索场景</label>
+          <input id="sceneSearch" type="search" placeholder="搜索场景或NPC…" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="world-grid" id="sceneGrid">
+        <article class="world-card" data-tags="city indoor">
+          <div class="thumb">
+            <span class="badge">城镇街区</span>
+            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="城镇集市街区，NPC摊主在晨光中招呼路人的场景" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>晨光集市</h3>
+            <p>二十三个摊位共享同一条台词库。你可以逐个问价、拆穿重复话术，或替某位摊主向对面摊主传一句并不存在的话。</p>
+            <div class="meta-row">
+              <button class="icon-btn like" type="button" data-count="128">♥ <span>128</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+              <span class="spacer">互动热度 高</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="night city">
+          <div class="thumb">
+            <span class="badge">夜间场景</span>
+            <img src="https://images.unsplash.com/photo-1519219788971-8d9797e0928e?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="午夜钟楼与空荡街巷，NPC巡夜人按时走过的夜景" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>午夜钟楼</h3>
+            <p>钟点报时会把全城NPC唤醒一轮。若你提前调慢了钟摆，整条街的作息都将错位，巡夜人的追问也会随之改变。</p>
+            <div class="meta-row">
+              <button class="icon-btn like" type="button" data-count="96">♥ <span>96</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+              <span class="spacer">互动热度 高</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="city wild">
+          <div class="thumb">
+            <span class="badge">荒野边缘</span>
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="荒野边缘的雾中岔路，两名NPC在路上争论方向的场景" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>雾中岔路</h3>
+            <p>两个NPC会同时给出相反方向，并各自坚称自己正确。你选择的答案会决定谁能先回到村庄，另一人则会在第三天才出现。</p>
+            <div class="meta-row">
+              <button class="icon-btn like" type="button" data-count="74">♥ <span>74</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+              <span class="spacer">互动热度 中</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="indoor city">
+          <div class="thumb">
+            <span class="badge">室内空间</span>
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="酒馆内部与乐队，NPC乐手等待玩家点歌的室内场景" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>旧港酒馆</h3>
+            <p>乐队每晚演奏同一段旋律，直到有人上前点歌。点一首他们没听过的曲子，酒馆的夜晚会多出一个原本不存在的角色。</p>
+            <div class="meta-row">
+              <button class="icon-btn like" type="button" data-count="152">♥ <span>152</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+              <span class="spacer">互动热度 高</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="night wild">
+          <div class="thumb">
+            <span class="badge">夜间场景</span>
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="夜色荒野营地，NPC守夜人在篝火旁值守的场景" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>营地值守</h3>
+            <p>守夜人会按固定间隔添柴。你可以在第四趟巡逻前替他把柴添好，第二天他会向整个营地讲述一个关于陌生人的传说。</p>
+            <div class="meta-row">
+              <button class="icon-btn like" type="button" data-count="61">♥ <span>61</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+              <span class="spacer">互动热度 中</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card" data-tags="indoor">
+          <div class="thumb">
+            <span class="badge">室内空间</span>
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=70" width="700" height="440" alt="安静的档案室与书架，NPC档案员正在整理名册的室内场景" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>旧档案室</h3>
+            <p>名册上的字迹由一位从不抬头的书记员保管。你可以请求翻阅，也可以把某一页折起来——第二天，全村都会讨论那份名单。</p>
+            <div class="meta-row">
+              <button class="icon-btn like" type="button" data-count="88">♥ <span>88</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+              <span class="spacer">互动热度 高</span>
+            </div>
+          </div>
+        </article>
+
+        <p class="no-result" id="noResult">没有匹配的场景，试试其他关键词或切换标签。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mechanism">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Interaction Design</div>
+        <h2>互动机制：四步把一句寒暄变成世界事件</h2>
+        <p>在全是npc的世界中为所欲为，依靠的不是数值，而是一套可预测的响应链条。理解它，你就知道每一句话会被送到哪里。</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>触发</h3>
+          <p>靠近、注视、发言、递交物品，四种方式都能打开对话窗。不同开启方式会改变NPC的第一句台词。</p>
+        </li>
+        <li>
+          <h3>试探</h3>
+          <p>用提问确认对方的记忆与立场。多数NPC会给出两级答案：表层回答与追问后的补充，后者才是分支入口。</p>
+        </li>
+        <li>
+          <h3>施压</h3>
+          <p>给出与对方说法相冲突的信息，制造短时认知冲突。此时NPC会请求你复述，或直接去找第三人核对。</p>
+        </li>
+        <li>
+          <h3>落定</h3>
+          <p>冲突解除后写入记忆表，并在次日场景中呈现。世界不会遗忘，你的每一次“为所欲为”都会留下对白痕迹。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <div class="sec-kicker">Dialogue Branch</div>
+        <h2>把一句话拆成三条路：配合、试探、拆穿</h2>
+        <p>面对同一位NPC，你可以顺着他的程序走，得到最安稳也最平淡的结果；也可以抛出他从未准备过的问题，让对方露出程序边缘的缝隙。在全是npc的世界中为所欲为，真正有趣的地方在于第三条路——既不完全对抗，也不放弃追问。</p>
+        <ul>
+          <li><strong>配合：</strong>接受对方的话术，剧情推进最快，但记忆表内容最少。</li>
+          <li><strong>试探：</strong>用追问确认动机，能解锁隐藏对白与旁支线索。</li>
+          <li><strong>拆穿：</strong>直接指出矛盾，世界会给出异常但更持久的反馈。</li>
+        </ul>
+        <div class="quote">社区玩家反馈：“第一次把邮差说的三个字当众复述出来，整条街的台词都变了。那一瞬间，全都在听你说话。”</div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=70" width="800" height="600" alt="玩家与NPC围坐交流的场景，体现剧情分支与对白选择" loading="lazy">
+    </div>
+  </section>
+
+  <section id="worldview">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Creative Notes</div>
+        <h2>设计手记：为什么 NPC 越完整，自由越成立</h2>
+        <p>许多“自由世界”把NPC简化成背景板，结果自由变成空转。本作的取舍相反：让每个NPC拥有稳定的作息、口头禅与关系网，这样当你出手干预时，反馈才足够具体、足够有回声。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>稳定的日常基底</h3>
+          <p>NPC先学会好好过日子，才谈得上去记忆玩家。收摊时间、打烊顺序、邻里称呼都被固定下来，异常才会被真正看见。</p>
+        </article>
+        <article class="card">
+          <h3>有限但可信的响应</h3>
+          <p>不是所有问题都能被接住。拒绝、沉默、走开同样是响应，它们提醒你边界的存在，也让每次成功更有分量。</p>
+        </article>
+        <article class="card">
+          <h3>后果延迟抵达</h3>
+          <p>许多影响不会当场结算，而是隔半天甚至隔天出现。在全是npc的世界中为所欲为的乐趣，一半来自这种迟来的回响。</p>
+        </article>
+      </div>
+
+      <div class="sec-head" style="margin-top:2.6rem">
+        <h2>社区动态：最近被反复讨论的几种玩法</h2>
+        <p>来自社区日志的观察，按发生频次整理，帮助你判断从哪一处场景开始最不容易卡住。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>替人传话的连锁反应</h3>
+          <p>替A向B转述一句并不存在的话，B会在次日去找A核实。约三成玩家由此打开了原本必须完成主线才能看到的分支。</p>
+        </article>
+        <article class="card">
+          <h3>把一整条街的问价问到底</h3>
+          <p>连续追问七个摊主后，集市会进入“集体沉默”状态，随后由最年长的一位出面给出统一答复。</p>
+        </article>
+        <article class="card">
+          <h3>钟楼与营地的错位联动</h3>
+          <p>改动报时后立刻赶往营地，守夜人的巡逻节奏会一并被打乱，营地会多出一段临时对白。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="community">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <div class="sec-kicker" style="color:#bfe6df">Join Us</div>
+          <h2>把你的第一句台词写进这个世界</h2>
+          <p>无论你想安静地走完一圈，还是打算拆开某位摊主的话术，这里都保留着完整的记录。领取体验资格，选择你的入场身份。</p>
+        </div>
+        <button class="btn" id="applyBtn" type="button">获取体验资格</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">FAQ</div>
+        <h2>常见问题</h2>
+        <p>关于在全是npc的世界中为所欲为，最常见的七个疑问集中在这里。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>新手应该先去哪个场景？</summary>
+          <p>建议从晨光集市开始。NPC密度高、对话容错大，即使说错也不会立刻影响主线，适合熟悉触发与试探的基本节奏。</p>
+        </details>
+        <details>
+          <summary>被NPC拒绝之后还能重新对话吗？</summary>
+          <p>可以，但需要在场景内等待一个时间段，或改变当天的身份设定。连续冲撞同一对象会让其记忆表进入回避状态。</p>
+        </details>
+        <details>
+          <summary>拆穿对白会带来惩罚吗？</summary>
+          <p>世界不会用数值惩罚你，但会改变关系网。部分NPC会记住你，并在后续场景里主动避开或反过来质问你。</p>
+        </details>
+        <details>
+          <summary>剧情分支可以回头重选吗？</summary>
+          <p>可在存档中回到关键节点之前。若在同一个存档内连续推进，之前的对白痕迹会保留，不会自动覆盖。</p>
+        </details>
+        <details>
+          <summary>为什么有些台词永远是同一句？</summary>
+          <p>那通常意味着该NPC当前只具备表层响应。尝试切换到夜间时段、更换身份，或用第三人核对的方式重新触发。</p>
+        </details>
+        <details>
+          <summary>移动端体验和桌面端一致吗？</summary>
+          <p>核心流程一致。移动端对对话输入做了简化处理，并在长文本场景中使用折叠展示，方便单手浏览与快速追问。</p>
+        </details>
+        <details>
+          <summary>如何分享自己遇到的分支？</summary>
+          <p>在场景卡片右下角点击“分享”即可复制链接，随后可粘贴到社区讨论区，系统会自动附带场景名称与时段信息。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>在全是npc的世界中为所欲为</h3>
+        <p>一个以沙盒互动、剧情分支与自由探索为核心体验的世界。我们相信，真正的沉浸来自可被回应的每一个选择。</p>
+        <p>覆盖城镇街区、夜间场景、荒野边缘与室内空间，支持移动端优先的响应式浏览。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#world">世界概览</a></li>
+          <li><a href="#regions">场景图鉴</a></li>
+          <li><a href="#mechanism">互动机制</a></li>
+          <li><a href="#worldview">世界观解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区与支持</h3>
+        <ul>
+          <li><a href="#community">玩家社区动态</a></li>
+          <li><a href="#faq">体验常见问题</a></li>
+          <li><a href="#top">回到世界入口</a></li>
+        </ul>
+        <p>更新日期：2026年12月3日</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 在全是npc的世界中为所欲为</span>
+      <span class="spacer">沙盒互动 · 自由探索 · 沉浸体验</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal">
+    <h3 id="modalTitle">获取体验资格</h3>
+    <p>填写你的偏好场景与常用时段，我们会安排一次定向邀约，并附上对应的入场身份说明。</p>
+    <form id="applyForm">
+      <div style="display:grid;gap:.6rem">
+        <label style="font-size:.88rem;color:var(--muted)">常用场景
+          <select id="applyScene" style="width:100%;margin-top:.25rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff">
+            <option>晨光集市</option>
+            <option>午夜钟楼</option>
+            <option>旧港酒馆</option>
+            <option>雾中岔路</option>
+          </select>
+        </label>
+        <label style="font-size:.88rem;color:var(--muted)">联系邮箱
+          <input id="applyMail" type="email" required placeholder="name@example.com" style="width:100%;margin-top:.25rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px">
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn btn-plain" type="button" id="modalClose">稍后再说</button>
+        <button class="btn btn-primary" type="submit">提交申请</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"在全是npc的世界中为所欲为",
+  "alternateName":"沙盒互动与剧情分支体验",
+  "url":"https://example.com/",
+  "description":"在全是npc的世界中为所欲为主题品牌站，介绍沙盒互动、NPC对话、剧情分支、自由探索与沉浸体验。",
+  "inLanguage":"zh-CN",
+  "dateModified":"2026-12-03",
+  "publisher":{
+    "@type":"Organization",
+    "name":"在全是npc的世界中为所欲为",
+    "url":"https://example.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"新手应该先去哪个场景？","acceptedAnswer":{"@type":"Answer","text":"建议从晨光集市开始，NPC密度高、对话容错大，适合熟悉触发与试探的基本节奏。"}},
+    {"@type":"Question","name":"被NPC拒绝之后还能重新对话吗？","acceptedAnswer":{"@type":"Answer","text":"可以，但需要等待一个时间段或改变当天身份设定，连续冲撞会让对方进入回避状态。"}},
+    {"@type":"Question","name":"拆穿对白会带来惩罚吗？","acceptedAnswer":{"@type":"Answer","text":"世界不会用数值惩罚，但会改变关系网，部分NPC会在后续场景主动避开或反问你。"}},
+    {"@type":"Question","name":"为什么有些台词永远是同一句？","acceptedAnswer":{"@type":"Answer","text":"说明该NPC当前只具备表层响应，可切换时段、更换身份或通过第三人核对重新触发。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* Mobile nav */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  function closeNav(){
+    mainNav.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded','false');
+  }
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.classList.toggle('open',open);
+    navToggle.setAttribute('aria-expanded',String(open));
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){closeNav();}
+  });
+
+  /* Likes and saves */
+  document.addEventListener('click',function(e){
+    var likeBtn=e.target.closest('.like');
+    if(likeBtn){
+      var span=likeBtn.querySelector('span');
+      var n=parseInt(span.textContent,10)||0;
+      if(likeBtn.classList.contains('liked')){
+        likeBtn.classList.remove('liked');
+        span.textContent=n-1;
+      }else{
+        likeBtn.classList.add('liked');
+        span.textContent=n+1;
+        toast('已标记喜欢这个场景');
+      }
+      return;
+    }
+    var saveBtn=e.target.closest('.save');
+    if(saveBtn){
+      if(saveBtn.classList.contains('saved')){
+        saveBtn.classList.remove('saved');
+        saveBtn.textContent='☆ 收藏';
+        toast('已取消收藏');
+      }else{
+        saveBtn.classList.add('saved');
+        saveBtn.textContent='★ 已收藏';
+        toast('已收藏到你的场景清单');
+      }
+      return;
+    }
+  });
+
+  /* Filter + search */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#sceneGrid .world-card'));
+  var noResult=document.getElementById('noResult');
+  var searchInput=document.getElementById('sceneSearch');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=(card.textContent||'').toLowerCase();
+      var tagOk=(currentFilter==='all')||tags.indexOf(currentFilter)>-1;
+      var queryOk=(!q)||text.indexOf(q)>-1;
+      var ok=tagOk&&queryOk;
+      card.style.display=ok?'':'none';
+      if(ok){shown++;}
+    });
+    noResult.style.display=shown?'none':'block';
+    if(q&&shown===0){
+      toast('未找到匹配场景，试试“集市”“钟楼”等关键词');
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+  document.getElementById('searchBtn').addEventListener('click',function(){
+    applyFilter();
+    toast('已按关键词筛选场景');
+  });
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+
+  /* Modal */
+  var modal=document.getElementById('modal');
+  var applyBtn=document.getElementById('applyBtn');
+  var modalClose=document.getElementById('modalClose');
+  var applyForm=document.getElementById('applyForm');
+  function openModal(){
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+  }
+  applyBtn.addEventListener('click',openModal);
+  modalClose.addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){
+    if(e.target===modal){closeModal();}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal.classList.contains('show')){closeModal();}
+  });
+  applyForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var scene=document.getElementById('applyScene').value;
+    var mail=document.getElementById('applyMail').value.trim();
+    if(!mail){toast('请填写联系邮箱');return;}
+    closeModal();
+    toast('申请已提交，偏好场景：'+scene);
+    applyForm.reset();
+  });
+
+  /* Back to top */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>520){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
